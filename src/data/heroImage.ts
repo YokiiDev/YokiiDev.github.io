@@ -12,5 +12,5 @@ export const heroImage = {
   preview: `${base}-480.webp`,
   srcSet: [480, 800, 1200, 1600].map((w) => `${base}-${w}.webp ${w}w`).join(", "),
   /** Keep in sync with the preload in index.html. */
-  sizes: "(min-width: 801px) min(32vw, 560px), calc(100vw - 40px)",
+  sizes: "(min-width: 801px) min(42vw, 640px), 1px",
 };

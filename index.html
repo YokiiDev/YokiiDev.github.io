@@ -5,13 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>~ Yokii</title>
 
-    <!-- Start downloading the photo before the JS bundle runs.
+    <!-- Start downloading the photo before the JS bundle runs (desktop only,
+         the photo is hidden on small screens).
          Keep imagesizes in sync with src/data/heroImage.ts. -->
     <link
       rel="preload"
       as="image"
       type="image/webp"
       href="/assets/images/rue_du_gros_horloge_rouen-480.webp"
+      media="(min-width: 801px)"
       fetchpriority="high"
     />
     <link
@@ -19,7 +21,8 @@
       as="image"
       type="image/webp"
       imagesrcset="/assets/images/rue_du_gros_horloge_rouen-480.webp 480w, /assets/images/rue_du_gros_horloge_rouen-800.webp 800w, /assets/images/rue_du_gros_horloge_rouen-1200.webp 1200w, /assets/images/rue_du_gros_horloge_rouen-1600.webp 1600w"
-      imagesizes="(min-width: 801px) min(32vw, 560px), calc(100vw - 40px)"
+      imagesizes="(min-width: 801px) min(42vw, 640px), 1px"
+      media="(min-width: 801px)"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -2,8 +2,33 @@ import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 
 import { heroImage } from "../data/heroImage";
 
+/** Same breakpoint as the two-column layout, and as the preloads in index.html. */
+const DESKTOP_QUERY = "(min-width: 801px)";
+
 const layer =
-  "absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none";
+  "absolute inset-0 h-full w-full object-cover object-[50%_58%] transition-opacity duration-500 ease-out motion-reduce:transition-none";
+
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const onChange = () => setMatches(media.matches);
+    onChange();
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [query]);
+
+  return matches;
+}
+
+/**
+ * Desktop only: on small screens nothing is rendered, so the photo is not
+ * downloaded at all.
+ */
+export function HeroImage() {
+  return useMediaQuery(DESKTOP_QUERY) ? <ProgressiveImage /> : null;
+}
 
 /**
  * Progressive photo: an inlined blurred placeholder shows at once, then the
@@ -11,7 +36,7 @@ const layer =
  * layer is absolutely positioned with object-cover inside a box of fixed size,
  * and stays hidden until decoded, so the photo can never appear stretched.
  */
-export function HeroImage() {
+function ProgressiveImage() {
   const [previewReady, setPreviewReady] = useState(false);
   const [fullReady, setFullReady] = useState(false);
   const previewRef = useRef<HTMLImageElement>(null);
@@ -37,12 +62,12 @@ export function HeroImage() {
   }, []);
 
   return (
-    <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/15 bg-[#262422] min-[481px]:h-[400px] min-[481px]:rounded-[22px] min-[801px]:h-[calc(100svh_-_2_*_clamp(24px,5vh,56px))] min-[801px]:max-h-[850px] min-[801px]:min-h-[420px]">
+    <div className="relative hidden h-[clamp(360px,70svh,600px)] w-full overflow-hidden rounded-[22px] border border-white/15 bg-[#262422] min-[801px]:block">
       <img
         src={heroImage.placeholder}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl"
+        className="absolute inset-0 h-full w-full scale-110 object-cover object-[50%_58%] blur-xl"
       />
 
       <img

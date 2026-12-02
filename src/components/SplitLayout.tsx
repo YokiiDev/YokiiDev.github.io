@@ -10,11 +10,11 @@ export const paragraphClass =
 
 /**
  * Content column on the left, photo on the right, sized to fit one screen on
- * desktop. On small screens everything stacks, with the photo last.
+ * desktop. On small screens the content stacks and the photo is hidden.
  */
 export function SplitLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="mx-auto grid max-w-[1500px] grid-cols-1 gap-10 px-5 py-10 min-[481px]:px-[7%] min-[481px]:py-[55px] min-[801px]:min-h-svh min-[801px]:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] min-[801px]:items-center min-[801px]:gap-[clamp(36px,4.5vw,80px)] min-[801px]:py-[clamp(24px,5vh,56px)]">
+    <main className="mx-auto grid max-w-[1500px] grid-cols-1 gap-10 px-5 py-10 min-[481px]:px-[7%] min-[481px]:py-[55px] min-[801px]:min-h-svh min-[801px]:grid-cols-[minmax(0,680px)_minmax(320px,1fr)] min-[801px]:items-center min-[801px]:gap-[clamp(32px,4vw,72px)] min-[801px]:px-[5%] min-[801px]:py-[clamp(24px,5vh,56px)]">
       <div className="flex min-w-0 flex-col">{children}</div>
 
       <HeroImage />

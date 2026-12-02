@@ -18,31 +18,17 @@ export default function NotFound() {
 
   return (
     <SplitLayout>
-      <p className="mb-3 text-sm uppercase tracking-[3px] text-[#77716a]">
-        Error 404
-      </p>
+      <section className="max-w-[650px]">
+        <Title>Nothing here</Title>
 
-      <Title>Lost in Rouen.</Title>
-
-      <p className={paragraphClass}>
-        The page{" "}
-        <code className="break-all rounded bg-[#262422] px-1.5 py-0.5 text-[0.95em] text-[#eeeae4]">
-          {window.location.pathname}
-        </code>{" "}
-        doesn't exist, or it moved somewhere else.
-      </p>
-
-      <p className={paragraphClass}>
-        Head back to the{" "}
-        <a href="/" className={linkClass}>
-          home page
-        </a>{" "}
-        or{" "}
-        <a href="mailto:hello@yokii.dev" className={linkClass}>
-          send me an email
-        </a>{" "}
-        if you think something is broken.
-      </p>
+        <p className={paragraphClass}>
+          That's a shame.{" "}
+          <a href="/" className={linkClass}>
+            Back home
+          </a>
+          ?
+        </p>
+      </section>
     </SplitLayout>
   );
 }
