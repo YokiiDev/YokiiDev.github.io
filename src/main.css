@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap");
+/* Fonts are loaded from index.html: a url @import placed after Tailwind is
+   no longer at the top of the bundled CSS, so browsers would ignore it. */
 
 body {
   margin: 0;
@@ -8,9 +9,17 @@ body {
   font-family: "DM Sans", sans-serif;
   background-color: #191817;
   color: #eeeae4;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
-h1 {
+html {
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3 {
   font-family: "DM Serif Display", serif;
 }
 

@@ -4,6 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>~ Yokii</title>
+
+    <!-- Start downloading the photo before the JS bundle runs.
+         Keep imagesizes in sync with src/data/heroImage.ts. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/images/rue_du_gros_horloge_rouen-480.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/assets/images/rue_du_gros_horloge_rouen-480.webp 480w, /assets/images/rue_du_gros_horloge_rouen-800.webp 800w, /assets/images/rue_du_gros_horloge_rouen-1200.webp 1200w, /assets/images/rue_du_gros_horloge_rouen-1600.webp 1600w"
+      imagesizes="(min-width: 801px) min(32vw, 560px), calc(100vw - 40px)"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap"
+    />
+
+    <style>
+      /* Paint the page background before the CSS bundle arrives. */
+      html,
+      body {
+        background-color: #191817;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
