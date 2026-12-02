@@ -9,13 +9,13 @@ export const GITHUB_URL = "https://github.com/yokiidev";
 // Template projects: adjust names, descriptions and repository URLs.
 export const projects: Project[] = [
   {
-    name: "CESI Schedule",
+    name: "A Friend?",
     description:
-      "My school timetable as a calendar feed, with encrypted stateless tokens.",
-    url: `${GITHUB_URL}/cesi-schedule`,
+      "Pshychological horror game",
+    url: `${GITHUB_URL}/a-friend`,
   },
   {
-    name: "Fulgur",
+    name: "T",
     description:
       "One project for a web app and its fully typed API, without a monorepo.",
     url: `${GITHUB_URL}/fulgur`,
