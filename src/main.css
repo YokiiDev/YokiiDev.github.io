@@ -14,7 +14,14 @@ h1 {
   font-family: "DM Serif Display", serif;
 }
 
-/* Icône flèche : animation au survol d'un lien parent */
+
+@layer base {
+  ::selection {
+    @apply bg-[#F5F5DC] text-stone-900;
+  }
+}
+
+
 .arrow {
   transition: transform 0.2s ease;
 }
