@@ -33,8 +33,9 @@ export function HeroImage() {
 /**
  * Progressive photo: an inlined blurred placeholder shows at once, then the
  * small 480px version, then the full-quality one picked from srcset. Every
- * layer is absolutely positioned with object-cover inside a box of fixed size,
- * and stays hidden until decoded, so the photo can never appear stretched.
+ * layer is absolutely positioned with object-cover inside a box of fixed
+ * proportions, and stays hidden until decoded, so the photo can never appear
+ * stretched.
  */
 function ProgressiveImage() {
   const [previewReady, setPreviewReady] = useState(false);
@@ -62,7 +63,9 @@ function ProgressiveImage() {
   }, []);
 
   return (
-    <div className="relative hidden h-[clamp(360px,70svh,600px)] w-full overflow-hidden rounded-[22px] border border-white/15 bg-[#262422] min-[801px]:block">
+    // Always 9:10. The width is capped so the height never exceeds
+    // clamp(360px, 75svh, 640px): 0.9 = 9 / 10.
+    <div className="relative hidden aspect-[9/10] w-full max-w-[calc(clamp(360px,75svh,640px)_*_0.9)] justify-self-end overflow-hidden rounded-[22px] border border-white/15 bg-[#262422] min-[801px]:block">
       <img
         src={heroImage.placeholder}
         alt=""
